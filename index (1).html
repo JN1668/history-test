@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>测测你最像哪位历史人物｜趣味性格测试</title>
+<style>
+:root{--red:#9f2924;--gold:#c59a54;--ink:#34251d;--paper:#fffaf0}*{box-sizing:border-box}
+body{margin:0;background:#f3eee5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:720px;margin:auto;background:var(--paper);min-height:100vh}.hero{padding:30px 22px;text-align:center;color:#fff;background:linear-gradient(135deg,#4a211c,#9f2924 60%,#c18c48)}
+.kicker{font-size:12px;letter-spacing:4px;color:#f2d8a7}.hero h1{font-family:Georgia,"Songti SC",serif;font-size:34px;line-height:1.25;margin:12px 0}.hero p{font-size:14px;color:#f8e8d2}
+main{padding:22px 18px 36px}.intro{background:#f6ecdc;border:1px solid #e5d1ae;border-radius:14px;padding:15px;font-size:14px;line-height:1.8}
+.progress{height:7px;background:#eadfce;border-radius:10px;margin:20px 0 8px;overflow:hidden}.bar{height:100%;width:0;background:var(--red)}.step{font-size:12px;color:#8a7560;text-align:right}
+.question{font-size:20px;line-height:1.5;font-weight:700;margin:22px 0 16px}.sub{font-size:13px;color:#8a7560;margin-bottom:16px}.options{display:grid;gap:11px}
+.option{border:1px solid #e4d5bf;border-radius:12px;padding:15px;background:#fff;cursor:pointer;text-align:left;font-size:15px;line-height:1.55;color:var(--ink)}.option.selected{border:2px solid var(--red);background:#fff4ee}
+.btn{display:block;width:100%;border:0;border-radius:999px;background:var(--red);color:#fff;padding:15px;font-size:16px;font-weight:700;margin-top:22px;cursor:pointer}.btn:disabled{opacity:.4}.secondary{background:#e9dfd1;color:#604c3d}
+.result{display:none}.result h2{text-align:center;font-size:28px;color:var(--red)}.match{background:linear-gradient(135deg,#fff5e4,#f1dfc5);border:1px solid #d8bd8d;border-radius:16px;padding:20px;text-align:center;margin:18px 0}.name{font-size:30px;font-weight:800;color:#7e211e}.tag{display:inline-block;background:#8f2b25;color:white;border-radius:20px;padding:5px 12px;font-size:12px;margin:8px 0}.report{line-height:1.85;font-size:15px}.report h3{color:#8e2924;font-size:17px;margin:20px 0 5px}.score{height:9px;background:#eadfce;border-radius:10px;overflow:hidden;margin:6px 0 12px}.score span{display:block;height:100%;background:linear-gradient(90deg,#bd8a48,#982c25)}
+.note{font-size:12px;color:#8b7a68;line-height:1.7;margin-top:24px;border-top:1px solid #e7dac8;padding-top:14px}.hidden{display:none!important}.save-preview{display:none;margin-top:18px;padding:14px;border:1px solid #e5d1ae;border-radius:14px;background:#fff}.save-preview img{display:block;width:100%;height:auto;border-radius:8px}.save-preview p{font-size:13px;line-height:1.7;color:#806d59}.no-capture{}
+</style></head><body><div class="wrap"><header class="hero"><div class="kicker">趣 味 性 格 测 试</div><h1>测测你最像哪位<br>历史人物？</h1><p>从日常选择出发，发现你的性格原型</p></header><main>
+<section id="start"><div class="intro"><b>测试说明</b><br>本测试共 20 题，约需 3 分钟。请按照你平时更自然的反应选择，没有标准答案。完成后将获得一份趣味性格画像及历史人物匹配结果。</div><button class="btn" id="begin">开始测试</button></section>
+<section id="quiz" class="hidden"><div class="progress"><div class="bar" id="bar"></div></div><div class="step" id="step"></div><div class="question" id="question"></div><div class="sub">选择最符合你真实反应的一项</div><div class="options" id="options"></div><button class="btn" id="next" disabled>下一题</button></section>
+<section id="result" class="result"><div style="text-align:center;color:#9b7950;font-size:12px;letter-spacing:3px">你的专属测试结果</div><h2>你的历史人物原型</h2><div class="match"><div style="font-size:13px;color:#8a7054">与你性格倾向最接近</div><div class="name" id="person"></div><div class="tag" id="archetype"></div><p id="summary"></p></div><div class="report" id="report"></div><button class="btn" id="saveImageBtn" onclick="saveReportImage()">保存报告图片</button><button class="btn secondary" onclick="window.print()">打印 / 保存 PDF</button><div class="save-preview" id="savePreview"><b>报告图片已生成</b><p>在手机上长按下面的图片，选择“存储到照片”或“保存图片”。</p><img id="savedReportImage" alt="你的测试报告图片"></div><button class="btn secondary no-capture" onclick="location.reload()">重新测试</button><div class="note">免责声明：本测试为娱乐与自我探索用途，人物匹配仅依据本测试的简化评分规则，不构成专业心理评估，也不代表对历史人物的学术评价。</div></section>
+</main></div><script>
+const dims=["决策力","共情力","执行力","创造力","稳定性","探索欲","合作力","表达力"];
+const questions=[
+["团队遇到突发问题时，你通常会：",["先定方向，安排每个人行动","先听大家意见，照顾情绪","自己先动手解决关键问题","换个角度寻找新办法"],[0,6,2,3]],
+["面对一个不熟悉的新机会，你更可能：",["评估风险后迅速决定","找可信的人商量","先做小规模尝试","深入研究，寻找独特路径"],[0,6,2,5]],
+["朋友向你倾诉烦恼，你通常：",["帮他梳理问题并给方案","先认真倾听和安慰","陪他一起采取行动","提供不同视角启发他"],[0,1,2,3]],
+["当计划被打乱时，你会：",["马上重新制定安排","先确认大家是否受影响","优先处理最紧急的事","把变化当成探索新方案的机会"],[4,0,2,5]],
+["你更欣赏哪种做事方式？",["目标明确、敢于决断","尊重他人、善于理解","踏实可靠、说到做到","灵活创新、打破常规"],[0,1,2,3]],
+["在集体活动中，你更自然地：",["承担组织和协调角色","关注每个人的感受","负责把任务落地","提出有趣的新点子"],[0,6,2,3]],
+["遇到意见冲突，你倾向于：",["抓住核心，推动决策","理解双方立场","用事实和行动验证","寻找双方都没想到的解法"],[0,1,2,3]],
+["你做长期目标时最依靠：",["清晰的战略和判断","伙伴支持与关系连接","持续执行和纪律","好奇心与不断迭代"],[0,6,2,5]],
+["如果必须选择，你更愿意：",["承担责任并做决定","帮助重要的人成长","把困难任务完成","尝试一条少有人走的路"],[0,1,2,5]],
+["别人最可能因为什么来找你？",["拿主意、做判断","倾诉、寻求理解","解决实际问题","提出新想法"],[0,1,2,3]],
+["面对批评，你通常：",["判断是否有道理再调整","在意表达方式和关系","把可执行部分落实","思考背后的新可能"],[0,1,2,3]],
+["你理想的工作环境是：",["目标清楚、授权充分","氛围友好、彼此支持","流程顺畅、结果明确","自由开放、允许试错"],[0,6,2,5]],
+["当资源有限时，你会：",["集中资源攻克关键目标","优先保障团队基本需求","精打细算逐项推进","重新定义问题减少消耗"],[0,1,2,3]],
+["你更容易被什么激励？",["实现有挑战的目标","让身边的人过得更好","看到努力转化为成果","发现新事物和新可能"],[0,1,2,5]],
+["面对未知变化，你更像：",["主动掌控局面的人","先观察并照顾身边人","一步步适应并行动","兴奋地探索变化"],[0,1,2,5]],
+["你更愿意留下怎样的印象？",["有魄力、值得信赖","温暖、懂得体谅","可靠、能把事做好","有想法、令人耳目一新"],[0,1,2,3]],
+["做重要选择时，你最看重：",["结果和长远影响","价值观与人的感受","现实条件和可行性","成长空间和可能性"],[0,1,2,5]],
+["如果团队士气低落，你会：",["重新明确目标鼓舞大家","逐一沟通了解原因","带头完成一个小目标","设计新的方式激发兴趣"],[0,1,2,3]],
+["你处理复杂信息时更习惯：",["提炼重点形成判断","结合人的处境理解","列清单逐项核实","连接线索产生新观点"],[0,1,2,3]],
+["回顾自己，你最想提升：",["更果断地承担领导责任","更好地表达和理解情绪","更稳定地坚持长期计划","更勇敢地探索新方向"],[0,1,2,5]]
+];
+const people=[
+{name:"曹操",type:"战略决断型",desc:"你倾向于快速识别局势、抓住重点，并在不确定中推动事情向前。",strength:"判断局势、组织资源、承担决策",growth:"重大决定前留出倾听和复核的时间。",dims:[0,2,7]},
+{name:"诸葛亮",type:"谋划统筹型",desc:"你重视全局与细节，习惯先理清脉络，再稳步推进目标。",strength:"规划、分析、统筹协调",growth:"避免因追求周全而延迟行动。",dims:[0,4,6]},
+{name:"李清照",type:"细腻表达型",desc:"你对感受和细节较敏锐，善于观察生活，并把体验转化为表达。",strength:"感知力、审美、表达与反思",growth:"在照顾感受的同时，也给自己明确边界。",dims:[1,3,7]},
+{name:"苏东坡",type:"豁达创造型",desc:"你愿意保持好奇，在变化中寻找乐趣，也擅长用新的角度理解问题。",strength:"适应力、创造力、乐观与探索",growth:"把灵感沉淀为持续行动。",dims:[3,5,7]},
+{name:"王阳明",type:"知行合一型",desc:"你看重内在原则，也希望把想法落实到行动中。",strength:"自我驱动、反思、行动一致",growth:"允许自己在行动中逐步修正。",dims:[2,4,0]},
+{name:"刘备",type:"凝聚共情型",desc:"你容易关注人与人的连接，善于建立信任并凝聚伙伴。",strength:"共情、合作、关系经营",growth:"表达需求时也要清楚直接。",dims:[1,6,7]},
+{name:"孙武",type:"冷静策略型",desc:"你倾向于先观察条件、分析局势，再选择成本更合适的行动路径。",strength:"分析、风险意识、策略规划",growth:"信息足够时，及时从分析转入执行。",dims:[0,4,2]},
+{name:"李白",type:"自由探索型",desc:"你重视自主和新鲜体验，愿意突破熟悉边界，寻找自己的表达方式。",strength:"想象力、探索欲、独立表达",growth:"给自由的想法配上一点稳定的结构。",dims:[3,5,7]},
+{name:"武则天",type:"目标进取型",desc:"你有较强的目标意识，面对挑战时愿意争取主动权。",strength:"执行、决断、目标管理",growth:"兼顾效率与长期关系。",dims:[0,2,6]},
+{name:"陶渊明",type:"内在自主型",desc:"你重视内心秩序和生活质量，不轻易被外界评价牵着走。",strength:"稳定、自主、价值感",growth:"适时走出舒适区，争取想要的机会。",dims:[4,5,1]},
+{name:"张居正",type:"务实改革型",desc:"你擅长把复杂目标拆解成具体步骤，关注制度、效率和结果。",strength:"执行、组织、持续改进",growth:"推进改变时，为沟通和适应留出空间。",dims:[2,0,6]},
+{name:"花木兰",type:"坚韧担当型",desc:"你在关键时刻愿意承担责任，重视承诺，也有独立解决问题的倾向。",strength:"韧性、行动、责任感",growth:"不必事事独自承担，适当寻求支持。",dims:[2,4,1]}
+];
+let index=0,answers=[],selected=-1;const $=id=>document.getElementById(id);
+$("begin").onclick=()=>{$("start").classList.add("hidden");$("quiz").classList.remove("hidden");render()};
+function render(){selected=-1;$("step").textContent=`第 ${index+1} / ${questions.length} 题`;$("bar").style.width=(index/questions.length*100)+"%";$("question").textContent=questions[index][0];$("options").innerHTML="";
+questions[index][1].forEach((v,i)=>{const b=document.createElement("button");b.className="option";b.textContent=["A. ","B. ","C. ","D. "][i]+v;b.onclick=()=>{selected=i;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("next").disabled=false};$("options").appendChild(b)});
+$("next").disabled=true;$("next").textContent=index===questions.length-1?"生成我的报告":"下一题"}
+$("next").onclick=()=>{if(selected<0)return;answers[index]=selected;index++;if(index<questions.length)render();else showResult()};
+function showResult(){const scores=Array(8).fill(0);answers.forEach((a,i)=>scores[questions[i][2][a]]++);const ranked=people.map(p=>({p,score:p.dims.reduce((s,d)=>s+scores[d],0)})).sort((a,b)=>b.score-a.score);const w=ranked[0].p;
+$("quiz").classList.add("hidden");$("result").style.display="block";$("bar").style.width="100%";$("person").textContent=w.name;$("archetype").textContent=w.type;$("summary").textContent=w.desc;
+let out=`<h3>你的优势倾向</h3><p>${w.strength}。这代表你在本次题目中的选择更偏向这些行为方式，并不意味着你只能用这一种方式做事。</p><h3>八个维度参考</h3>`;const max=Math.max(...scores,1);
+dims.forEach((d,i)=>{out+=`<div><b>${d}</b> <span style="float:right;color:#94785b">${scores[i]} / ${questions.length}</span><div class="score"><span style="width:${scores[i]/max*100}%"></span></div></div>`});
+out+=`<h3>给你的一个小建议</h3><p>${w.growth}</p><h3>其他相近原型</h3><p>${ranked.slice(1,4).map(x=>x.p.name+"（"+x.p.type+"）").join("、")}</p>`;$("report").innerHTML=out}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+async function saveReportImage(){
+  const btn=document.getElementById('saveImageBtn');
+  const preview=document.getElementById('savePreview');
+  const img=document.getElementById('savedReportImage');
+  if(typeof html2canvas==='undefined'){
+    alert('图片生成组件暂时加载失败。请检查网络后刷新页面重试，或使用“打印 / 保存 PDF”。');
+    return;
+  }
+  btn.disabled=true;btn.textContent='正在生成报告图片…';
+  try{
+    const target=document.getElementById('result');
+    const canvas=await html2canvas(target,{backgroundColor:'#fffaf0',scale:2,useCORS:true,windowWidth:target.scrollWidth});
+    img.src=canvas.toDataURL('image/png');
+    preview.style.display='block';
+    preview.scrollIntoView({behavior:'smooth',block:'start'});
+    btn.textContent='重新生成报告图片';
+  }catch(e){
+    alert('生成图片失败，请刷新页面后重试，或使用“打印 / 保存 PDF”。');
+    btn.textContent='保存报告图片';
+  }finally{btn.disabled=false;}
+}
+</script></body></html>
